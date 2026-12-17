@@ -1,0 +1,88 @@
+{
+ "_nota": "Video tutorial «Cómo usar el Plan descriptivo digital» (reemplaza al de 15 min del Excel; respaldo en herramientas/video_excel_respaldo.json). Capítulos en segundos.",
+ "archivo": "video/tutorial.mp4",
+ "portada": "video/portada.jpg",
+ "duracion": 491.1,
+ "capitulos": [
+  {
+   "titulo": "Presentación",
+   "inicio": 0
+  },
+  {
+   "titulo": "¿Qué es el plan descriptivo?",
+   "inicio": 7.1
+  },
+  {
+   "titulo": "¿Qué aprenderás?",
+   "inicio": 57.0
+  },
+  {
+   "titulo": "La página por dentro",
+   "inicio": 67.7
+  },
+  {
+   "titulo": "La barra de tu plan",
+   "inicio": 90.5
+  },
+  {
+   "titulo": "La Guía de llenado",
+   "inicio": 111.4
+  },
+  {
+   "titulo": "El chatbot «Pregúntale a la Guía»",
+   "inicio": 117.4
+  },
+  {
+   "titulo": "Sección I. Datos generales",
+   "inicio": 159.5
+  },
+  {
+   "titulo": "Sección II. Fundamentación pedagógica",
+   "inicio": 205.7
+  },
+  {
+   "titulo": "Sección III. Estructura académica",
+   "inicio": 235.4
+  },
+  {
+   "titulo": "Sección IV. Estrategia didáctica",
+   "inicio": 257.1
+  },
+  {
+   "titulo": "Sección V. Evaluación del aprendizaje",
+   "inicio": 275.1
+  },
+  {
+   "titulo": "Secciones VI y VII",
+   "inicio": 299.3
+  },
+  {
+   "titulo": "Guardar y tu folio",
+   "inicio": 324.1
+  },
+  {
+   "titulo": "La Hoja final",
+   "inicio": 352.8
+  },
+  {
+   "titulo": "Modificar un plan guardado",
+   "inicio": 362.8
+  },
+  {
+   "titulo": "Enviar a la DCEVE",
+   "inicio": 403.0
+  },
+  {
+   "titulo": "Si la DCEVE pide cambios",
+   "inicio": 436.0
+  },
+  {
+   "titulo": "Plan autorizado",
+   "inicio": 470.7
+  },
+  {
+   "titulo": "Recuerda",
+   "inicio": 479.6
+  }
+ ]
+}
