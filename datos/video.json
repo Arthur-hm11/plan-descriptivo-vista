@@ -1,7 +1,7 @@
 {
  "archivo": "video/tutorial.mp4",
  "portada": "video/portada.jpg",
- "duracion": 491.1,
+ "duracion": 484.0,
  "capitulos": [
   {
    "titulo": "Presentación",
@@ -25,63 +25,63 @@
   },
   {
    "titulo": "La Guía de llenado",
-   "inicio": 111.4
+   "inicio": 116.8
   },
   {
    "titulo": "La ayuda «Pregúntale a la Guía»",
-   "inicio": 117.4
+   "inicio": 122.8
   },
   {
    "titulo": "Sección I. Datos generales",
-   "inicio": 159.5
+   "inicio": 162.6
   },
   {
    "titulo": "Sección II. Fundamentación pedagógica",
-   "inicio": 205.7
+   "inicio": 197.8
   },
   {
    "titulo": "Sección III. Estructura académica",
-   "inicio": 235.4
+   "inicio": 227.7
   },
   {
    "titulo": "Sección IV. Estrategia didáctica",
-   "inicio": 257.1
+   "inicio": 249.5
   },
   {
    "titulo": "Sección V. Evaluación del aprendizaje",
-   "inicio": 275.1
+   "inicio": 267.5
   },
   {
    "titulo": "Secciones VI y VII",
-   "inicio": 299.3
+   "inicio": 286.6
   },
   {
    "titulo": "Guardar y tu folio",
-   "inicio": 324.1
+   "inicio": 311.3
   },
   {
    "titulo": "La Hoja final",
-   "inicio": 352.8
+   "inicio": 342.8
   },
   {
    "titulo": "Modificar un plan guardado",
-   "inicio": 362.8
+   "inicio": 352.8
   },
   {
    "titulo": "Enviar a la DCEVE",
-   "inicio": 403.0
+   "inicio": 393.3
   },
   {
    "titulo": "Si la DCEVE pide cambios",
-   "inicio": 436.0
+   "inicio": 427.6
   },
   {
    "titulo": "Plan autorizado",
-   "inicio": 470.7
+   "inicio": 463.6
   },
   {
    "titulo": "Recuerda",
-   "inicio": 479.6
+   "inicio": 472.5
   }
  ]
 }
