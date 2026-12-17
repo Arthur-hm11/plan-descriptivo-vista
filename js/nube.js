@@ -11,7 +11,7 @@ const leerTexto = () => { try { return localStorage.getItem(CLAVE) || ""; } catc
 const leerDatos = () => { try { return JSON.parse(leerTexto()) || {}; } catch { return {}; } };
 const folio = () => ss.leer("pd:folio");
 const ficha = () => ss.leer("pd:ficha");
-const correoDelPlan = () => String(leerDatos().correo_responsable ?? "").trim();
+const correoDelPlan = () => ss.leer("pd:correo") || String(leerDatos().correo_responsable ?? "").trim();
 const hayCambios = () => folio() ? leerTexto() !== ss.leer("pd:guardado") : String(leerDatos().nombre_actividad ?? "").trim() !== "";
 const completo = () => /7 de 7/.test($("#avance-texto")?.textContent ?? "");
 const NOMBRES = { elaboracion: "En elaboración", revision: "Enviado a la DCEVE", observaciones: "Con observaciones", autorizado: "Autorizado" };
@@ -97,10 +97,37 @@ function marcarMenu() {
 new MutationObserver(pintarObsSeccion).observe($("#titulo-seccion"), { childList: true, characterData: true, subtree: true });
 new MutationObserver(marcarMenu).observe($("#menu-secciones"), { childList: true });
 
+const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function pedirCorreo() {
+  return new Promise((resolver) => {
+    const d = $("#dialogo-correo"), form = $("#correo-form"), campo = $("#correo-entrada");
+    mensaje("#correo-mensaje", "");
+    const alEnviar = (ev) => {
+      ev.preventDefault();
+      const correo = campo.value.trim();
+      if (!CORREO_VALIDO.test(correo)) return mensaje("#correo-mensaje", "Escribe un correo válido, por ejemplo nombre@buengobierno.gob.mx.", "error");
+      ss.poner("pd:correo", correo);
+      terminar(true);
+    };
+    const alCerrar = () => terminar(false);
+    const terminar = (ok) => {
+      form.removeEventListener("submit", alEnviar);
+      d.removeEventListener("close", alCerrar);
+      if (d.open) d.close();
+      resolver(ok);
+    };
+    form.addEventListener("submit", alEnviar);
+    d.addEventListener("close", alCerrar);
+    d.showModal();
+    campo.focus();
+  });
+}
+
 async function guardar() {
   const eraNuevo = !folio();
+  if (!correoDelPlan() && !(await pedirCorreo())) { mensaje("#barra-mensaje", "Para guardar tu plan escribe el correo con el que podrás recuperarlo.", "error"); return false; }
   mensaje("#barra-mensaje", "Guardando…");
-  const r = await pedir("guardarPlan", { datos: leerDatos(), folio: folio() || undefined, ficha: ficha() || undefined });
+  const r = await pedir("guardarPlan", { datos: { ...leerDatos(), correo_responsable: correoDelPlan() }, folio: folio() || undefined, ficha: ficha() || undefined });
   if (!r.ok) { mensaje("#barra-mensaje", r.error, "error"); return false; }
   ss.poner("pd:folio", r.folio);
   if (r.ficha) ss.poner("pd:ficha", r.ficha);
@@ -170,7 +197,7 @@ $("#abrir-form").addEventListener("submit", async (ev) => {
   const f = /^PD[A-Z0-9]{12}$/.test(sinGuiones) ? `PD-${sinGuiones.slice(2, 6)}-${sinGuiones.slice(6, 10)}-${sinGuiones.slice(10)}` : sinGuiones;
   const correo = $("#abrir-correo").value.trim();
   if (!/^PD-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(f)) return mensaje("#abrir-mensaje", "Escribe tu folio completo, por ejemplo PD-7K3F-9Q2M-XW4H.", "error");
-  if (!correo) return mensaje("#abrir-mensaje", "Escribe el correo del responsable del diseño.", "error");
+  if (!correo) return mensaje("#abrir-mensaje", "Escribe el correo con el que guardaste tu plan.", "error");
   const pestana = window.open("", "_blank");
   if (pestana) pestana.document.title = "Abriendo tu plan…";
   $("#abrir-entrar").disabled = true;

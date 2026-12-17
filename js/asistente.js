@@ -56,8 +56,11 @@ const documentos = guia.rubros.map((r) => ({
 }));
 for (const [grupo, opciones] of Object.entries(guia.anexo)) {
   const rubro = rubroDelAnexo(opciones);
+  if (!rubro) continue;
+  const enLista = new Set(guia.listas[listaDe.get(rubro)].map(clave));
   const nombreGrupo = grupo.replace(/[:\s]+$/, "");
   for (const o of opciones) {
+    if (!enLista.has(clave(o.opcion))) continue;
     documentos.push({
       tipo: "definicion", titulo: o.opcion, subtitulo: `Anexo de la Guía · ${nombreGrupo}`, grupo: nombreGrupo, rubro, datos: o,
       partes: { titulo: palabras(o.opcion), seccion: palabras(nombreGrupo), descripcion: palabras(o.definicion), recomendacion: [], ejemplo: palabras(o.ejemplo) },
@@ -72,12 +75,25 @@ const enCuantos = new Map();
 for (const d of documentos) for (const p of d.todas) enCuantos.set(p, (enCuantos.get(p) ?? 0) + 1);
 const rareza = (p) => Math.log(1 + documentos.length / (enCuantos.get(p) ?? 1));
 
+const GENERICAS = new Set(palabras("curso cursos plan descriptivo total persona personas participante participantes actividad actividades formacion servidora servidoras publica publicas tema temas datos informacion ejemplo ejemplos definicion significado"));
+const ELIMINADOS = [
+  { frases: ["universo"], texto: "Universo total" },
+  { frases: ["participantes por grupo", "numero de participantes"], texto: "Número de participantes por grupo" },
+  { frases: ["calendariz", "pilotaje"], texto: "Calendarización" },
+  { frases: ["responsable del diseno", "responsable de diseno"], texto: "Responsable del diseño de la actividad" },
+  { frases: ["evidencias de aprendizaje", "evidencia de aprendizaje", "respuestas escritas", "maqueta", "prototipo", "ensayo", "resena"], texto: "Evidencias de aprendizaje" },
+];
+const normal = (t) => sinAcentos(t).replace(/[^a-z0-9ñ]+/g, " ").trim();
+const eliminado = (pregunta) => { const t = normal(pregunta); return ELIMINADOS.find((e) => e.frases.some((f) => t.includes(f))); };
+const deCorreo = (pregunta) => /\bcorreo|\bemail|\bmail\b/.test(normal(pregunta));
+
 const coincide = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a) || (a.length >= 6 && b.length >= 6 && a.slice(0, 6) === b.slice(0, 6))));
 
 function buscar(pregunta) {
   const pedidas = [...new Set(palabras(pregunta))];
-  if (!pedidas.length) return [];
-  return documentos.map((d) => {
+  const fuertes = pedidas.filter((p) => !GENERICAS.has(p));
+  if (!fuertes.length) return [];
+  return documentos.filter((d) => fuertes.every((p) => [...d.todas].some((x) => coincide(p, x)))).map((d) => {
     let puntos = 0, enTitulo = 0, pesoTitulo = 0;
     for (const p of pedidas) {
       let mejor = 0;
@@ -85,13 +101,14 @@ function buscar(pregunta) {
         const hallada = lista.find((x) => coincide(p, x));
         if (hallada) mejor = Math.max(mejor, PESOS[parte] * rareza(hallada));
       }
-      const enElTitulo = d.partes.titulo.find((x) => coincide(p, x));
+      const enElTitulo = !GENERICAS.has(p) && d.partes.titulo.find((x) => coincide(p, x));
       if (enElTitulo) { enTitulo++; pesoTitulo += rareza(enElTitulo); }
       puntos += mejor;
     }
     const cubierto = d.partes.titulo.filter((x) => pedidas.some((p) => coincide(p, x))).length / Math.max(1, d.partes.titulo.length);
-    return { doc: d, puntos, enTitulo, pesoTitulo: Math.round(pesoTitulo * 10) / 10, cubierto };
-  }).filter((r) => r.puntos > 0).sort((a, b) => b.pesoTitulo - a.pesoTitulo || b.cubierto - a.cubierto || b.puntos - a.puntos);
+    const enTituloTodas = pedidas.filter((p) => d.partes.titulo.some((x) => coincide(p, x))).length;
+    return { doc: d, puntos, enTitulo, enTituloTodas, pesoTitulo: Math.round(pesoTitulo * 10) / 10, cubierto };
+  }).filter((r) => r.puntos > 0).sort((a, b) => b.pesoTitulo - a.pesoTitulo || b.enTituloTodas - a.enTituloTodas || b.cubierto - a.cubierto || b.puntos - a.puntos);
 }
 
 const panel = $("#asistente");
@@ -172,14 +189,26 @@ function mostrarDoc(d) {
 
 function mostrar(pregunta) {
   burbuja("persona", crear("p", { textContent: pregunta }));
+  const quitado = eliminado(pregunta);
+  if (quitado) {
+    burbuja("guia", [
+      crear("p", { textContent: `«${quitado.texto}» ya no forma parte del Plan descriptivo, por lo que no tienes que llenarlo.` }),
+      chips(SUGERENCIAS, (t) => mostrar(t)),
+    ]);
+    return;
+  }
+  if (deCorreo(pregunta)) {
+    burbuja("guia", [
+      crear("p", { textContent: "El correo no se escribe en el formulario. Se pide una sola vez, cuando guardas tu plan por primera vez; con tu folio y ese correo puedes volver a abrir tu plan desde Herramientas → Modificar un plan guardado." }),
+    ]);
+    return;
+  }
   const hallados = buscar(pregunta);
   const [primero, ...resto] = hallados;
   if (!primero || primero.enTitulo === 0) {
-    const sugeridos = hallados.slice(0, 3).map((h) => h.doc);
     burbuja("guia", [
-      crear("p", { textContent: "No encontré eso en la Guía. Prueba con otras palabras, por ejemplo el nombre del rubro o de la opción." }),
-      sugeridos.length ? crear("p", { className: "asistente__tambien", textContent: "Quizá buscas alguno de estos:" }) : null,
-      sugeridos.length ? chips(sugeridos.map(nombreBoton), (_t, i) => mostrarDoc(sugeridos[i])) : chips(SUGERENCIAS, (t) => mostrar(t)),
+      crear("p", { textContent: "Solo puedo ayudarte con los rubros y las opciones del Plan descriptivo. Prueba con el nombre de un rubro o de una opción, por ejemplo:" }),
+      chips(SUGERENCIAS, (t) => mostrar(t)),
     ]);
     return;
   }

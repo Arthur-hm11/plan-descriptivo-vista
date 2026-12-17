@@ -91,16 +91,6 @@
           "ancho": 6
         },
         {
-          "id": "correo_responsable",
-          "etiqueta": "Correo de la persona responsable del diseño de la actividad",
-          "tipo": "correo",
-          "guia": "Correo de la persona responsable del diseño",
-          "fila": 14,
-          "obligatorio": true,
-          "grupo": "responsables",
-          "ancho": 3
-        },
-        {
           "id": "responsable_contenidos",
           "etiqueta": "Responsable de los contenidos del curso",
           "tipo": "area",

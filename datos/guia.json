@@ -68,13 +68,6 @@
     },
     {
       "seccion": "I. Datos generales",
-      "rubro": "Correo de la persona responsable del diseño",
-      "descripcion": "Anotar el correo institucional de la persona responsable del diseño.",
-      "ejemplo": "rocio.juarezm@buengobierno.gob.mx",
-      "prellenado": false
-    },
-    {
-      "seccion": "I. Datos generales",
       "rubro": "Responsable de los contenidos del curso",
       "descripcion": "En caso de contar con persona experta o grupo de personas expertas, incluir una breve semblanza.",
       "ejemplo": "Alonso Luna Domínguez, Director General de Negociación Internacional \nLicenciado en Antropología por la Universidad Nacional Autónoma de México y maestro en Ciencias de la Comunicación o Lingüística por la Universidad Intercontinental con amplia trayectoria en asesoría en negociación comercial",
@@ -768,13 +761,6 @@
       "rubro": "Plataforma donde se impartirá",
       "prellenado": true,
       "valor": "Escuela de Buen Gobierno"
-    },
-    {
-      "fila": 14,
-      "seccion": "I. Datos generales",
-      "rubro": "Correo de la persona responsable del diseño de la actividad",
-      "prellenado": false,
-      "valor": ""
     },
     {
       "fila": 15,

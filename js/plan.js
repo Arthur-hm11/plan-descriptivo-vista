@@ -80,7 +80,6 @@ renglon([{ e: "Enfoque", span: 2 }, { v: valor("enfoque"), span: 2, clase: "plan
 renglon([{ e: "Lugar o plataforma donde se impartirá", span: 3 }, { v: valor("plataforma"), span: 7 }]);
 renglon([{ e: "Nombre de la Institución", span: 3 }, { v: valor("institucion"), span: 7 }]);
 renglon([{ e: "Público objetivo o perfil del participante", span: 3 }, { v: valor("publico_objetivo"), span: 7 }]);
-renglon([{ e: "Correo de la persona responsable del diseño de la actividad", span: 6 }, { v: valor("correo_responsable"), span: 4 }]);
 renglon([{ e: "Responsable de los contenidos del curso", span: 4 }, { v: valor("responsable_contenidos"), span: 6 }]);
 renglon([{ e: "Recomendaciones en general para la persona participante", span: 5 }, { v: valor("recomendaciones"), span: 5 }]);
 

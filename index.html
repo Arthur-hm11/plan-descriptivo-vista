@@ -117,12 +117,26 @@
     <form id="abrir-form" class="nube__parte entrada__form" novalidate>
       <label for="abrir-folio" class="entrada__etiqueta">Folio</label>
       <input type="text" id="abrir-folio" class="entrada__campo nube__folio-entrada" placeholder="PD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24">
-      <label for="abrir-correo" class="entrada__etiqueta">Correo del responsable del diseño</label>
-      <p class="entrada__ayuda" id="abrir-correo-ayuda">El mismo que escribiste en «Datos generales».</p>
+      <label for="abrir-correo" class="entrada__etiqueta">Correo para recuperar tu plan</label>
+      <p class="entrada__ayuda" id="abrir-correo-ayuda">El que escribiste la primera vez que guardaste tu plan.</p>
       <input type="email" id="abrir-correo" class="entrada__campo" placeholder="correo@ejemplo.gob.mx" autocomplete="email" aria-describedby="abrir-correo-ayuda">
       <button type="submit" id="abrir-entrar" class="boton boton--primario boton--grande">Abrir mi plan</button>
       <p class="entrada__ayuda">Tu plan se abrirá en otra pestaña.</p>
       <p id="abrir-mensaje" class="pantalla__mensaje" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-correo" class="nube" aria-labelledby="correo-titulo">
+    <div class="nube__cabeza">
+      <h2 id="correo-titulo">Guardar mi plan</h2>
+      <button type="button" class="nube__cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <form id="correo-form" class="nube__parte entrada__form" novalidate>
+      <label for="correo-entrada" class="entrada__etiqueta">Correo para recuperar tu plan</label>
+      <p class="entrada__ayuda" id="correo-ayuda">Escribe tu correo institucional. Con tu folio y este correo podrás volver a abrir tu plan y modificarlo.</p>
+      <input type="email" id="correo-entrada" class="entrada__campo" placeholder="correo@ejemplo.gob.mx" autocomplete="email" aria-describedby="correo-ayuda">
+      <button type="submit" class="boton boton--primario boton--grande">Guardar mi plan</button>
+      <p id="correo-mensaje" class="pantalla__mensaje" role="status" aria-live="polite"></p>
     </form>
   </dialog>
 
