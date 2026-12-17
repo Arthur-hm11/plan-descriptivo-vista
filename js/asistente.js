@@ -187,31 +187,19 @@ function mostrarDoc(d) {
   respuesta(d, []);
 }
 
+function sinRespuesta() {
+  burbuja("guia", [
+    crear("p", { textContent: "No encontré información sobre eso. Prueba con otra pregunta, por ejemplo:" }),
+    chips(SUGERENCIAS, (t) => mostrar(t)),
+  ]);
+}
+
 function mostrar(pregunta) {
   burbuja("persona", crear("p", { textContent: pregunta }));
-  const quitado = eliminado(pregunta);
-  if (quitado) {
-    burbuja("guia", [
-      crear("p", { textContent: `«${quitado.texto}» ya no forma parte del Plan descriptivo, por lo que no tienes que llenarlo.` }),
-      chips(SUGERENCIAS, (t) => mostrar(t)),
-    ]);
-    return;
-  }
-  if (deCorreo(pregunta)) {
-    burbuja("guia", [
-      crear("p", { textContent: "El correo no se escribe en el formulario. Se pide una sola vez, cuando guardas tu plan por primera vez; con tu folio y ese correo puedes volver a abrir tu plan desde Herramientas → Modificar un plan guardado." }),
-    ]);
-    return;
-  }
+  if (eliminado(pregunta) || deCorreo(pregunta)) return sinRespuesta();
   const hallados = buscar(pregunta);
   const [primero, ...resto] = hallados;
-  if (!primero || primero.enTitulo === 0) {
-    burbuja("guia", [
-      crear("p", { textContent: "Solo puedo ayudarte con los rubros y las opciones del Plan descriptivo. Prueba con el nombre de un rubro o de una opción, por ejemplo:" }),
-      chips(SUGERENCIAS, (t) => mostrar(t)),
-    ]);
-    return;
-  }
+  if (!primero || primero.enTitulo === 0) return sinRespuesta();
   respuesta(primero.doc, resto.filter((h) => h.enTitulo > 0).slice(0, 3).map((h) => h.doc));
 }
 
