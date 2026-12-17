@@ -1,5 +1,4 @@
 {
-  "_nota": "Campos de cada sección. 'guia' = nombre del rubro en la Guía (datos/guia.json) para mostrar su ayuda; 'fila' = renglón de la hoja Matriz del Excel oficial (para exportar); 'prellenado' = toma el valor fijo de la Matriz y se puede editar; 'soloLectura' = no se puede cambiar. 'grupo' = bloque donde aparece; 'ancho' = columnas que ocupa de 6 (6 = renglón completo, 3 = mitad, 2 = tercio). 'inicial' = texto con el que empieza el campo (no cuenta como lleno); 'temas' = lista de un renglón por tema (hasta 'maximo'); 'filas' = alto del área de texto. 'predeterminado' = valor con el que empieza y sí cuenta como lleno; 'detalle_temas' = una tarjeta por tema (nombre, horas, subtemas) según la lista de 'origen'; 'vinculados' = listas que se recortan junto con los temas. 'por_tema' = una tarjeta por tema con listas desplegables ('elementos': 'cantidad' de listas, 'minimo' obligatorias, 'corto' = nombre de cada lista, 'columnas' del Excel desde 'fila' = Tema 1; 'tipo': 'porcentaje' = casilla de %; 'enLinea' = los datos en un renglón; 'extra' = tarjeta opcional al final (fila propia en el Excel); 'suma' = el total de esa clave debe dar 'total').",
   "secciones": [
     {
       "id": "datos_generales",
@@ -562,7 +561,6 @@
     "8": {
       "buscar": " en ciberseguridad",
       "reemplazar": ""
-    },
-    "_nota": "El Excel oficial trae en 'Público objetivo' un texto de otro curso ('...conocimientos previos en ciberseguridad'). Se quita esa frase para que el valor inicial sirva a cualquier curso."
+    }
   }
 }
